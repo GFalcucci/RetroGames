@@ -14,4 +14,22 @@ public static class GeneroMapper
             Nome = genero.Nome
         };
     }
+
+    public static Genero ParaModel(
+        InserirGeneroRequestApiModel modelo)
+    {
+        return new Genero
+        {
+            Nome = modelo.Nome
+        };
+    }
+
+    public static Genero ParaModel(
+        AlterarGeneroRequestApiModel modelo)
+    {
+        return new Genero
+        {
+            Nome = modelo.Nome
+        };
+    }
 }
