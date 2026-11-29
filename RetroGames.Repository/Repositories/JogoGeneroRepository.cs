@@ -128,4 +128,24 @@ public class JogoGeneroRepository : RepositoryBase, IJogoGeneroRepository
 
         await comando.ExecuteNonQueryAsync();
     }
+        // Verifica se algum jogo está vinculado ao gênero informado.
+    public async Task<bool> ExisteComGeneroAsync(int idGenero)
+    {
+        const string sql = """
+            SELECT EXISTS (
+                SELECT 1
+                FROM tb_jogo_genero
+                WHERE co_genero = @idGenero
+            );
+            """;
+
+        await using var conexao = await AbrirConexaoAsync();
+        await using var comando = CriarComando(conexao, sql);
+
+        AdicionarParametro(comando, "@idGenero", idGenero);
+
+        var resultado = await comando.ExecuteScalarAsync();
+
+        return Convert.ToInt32(resultado) == 1;
+    }
 }

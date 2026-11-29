@@ -41,4 +41,13 @@ public static class BusinessErrors
 
     public static readonly BusinessError AcessoPedidoNegado =
         new(113, "Você não tem acesso a este pedido.", HttpStatusCode.Forbidden);
+            
+    public static readonly BusinessError GeneroNomeDuplicado =
+        new(107, "Já existe um gênero com este nome.", HttpStatusCode.Conflict);
+
+    public static readonly BusinessError GeneroPossuiJogos =
+        new(108, "Não é possível excluir: existem jogos com este gênero.", HttpStatusCode.Conflict);
+
+    public static readonly BusinessError SituacaoNaoEncontrada =
+        new(112, "Situação de pedido não encontrada.", HttpStatusCode.NotFound);
 }
