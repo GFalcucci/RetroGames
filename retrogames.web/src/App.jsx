@@ -16,7 +16,6 @@ import Jogos from './pages/admin/Jogos'
 import Plataformas from './pages/admin/Plataformas'
 import FormularioJogo from './pages/admin/FormularioJogo'
 import DetalhePedido from './pages/DetalhePedido'
-import Generos from './pages/admin/Generos'
 
 function App() {
   return (
@@ -43,7 +42,6 @@ function App() {
             <Route path="jogos/novo" element={<FormularioJogo />} />
             <Route path="jogos/:id/editar" element={<FormularioJogo />} />
             <Route path="plataformas" element={<Plataformas />} />
-            <Route path="generos" element={<Generos />} />
           </Route>
         </Route>
 

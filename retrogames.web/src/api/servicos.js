@@ -1,3 +1,4 @@
+
 import api from './api'
 
 export const autenticacaoApi = {
@@ -75,21 +76,6 @@ export const generoApi = {
 
   async obterPorId(id) {
     const resposta = await api.get(`/Genero/${id}`)
-    return resposta.data.data
-  },
-
-  async inserir(dados) {
-    const resposta = await api.post('/Genero', dados)
-    return resposta.data.data
-  },
-
-  async alterar(id, dados) {
-    const resposta = await api.put(`/Genero/${id}`, dados)
-    return resposta.data.data
-  },
-
-  async excluir(id) {
-    const resposta = await api.delete(`/Genero/${id}`)
     return resposta.data.data
   }
 }
