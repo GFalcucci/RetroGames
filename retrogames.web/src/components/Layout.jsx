@@ -166,6 +166,14 @@ function Layout() {
                             Plataformas
                           </NavLink>
                         </li>
+                                                <li>
+                          <NavLink
+                            className="dropdown-item"
+                            to="/admin/generos"
+                          >
+                            Gêneros
+                          </NavLink>
+                        </li>
                       </ul>
 
                     </div>
