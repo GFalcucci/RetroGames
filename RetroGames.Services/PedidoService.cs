@@ -3,6 +3,7 @@ using RetroGames.Model.Constantes;
 using RetroGames.Model.Model;
 using RetroGames.Repository;
 using RetroGames.Services.Interfaces;
+using RetroGames.Services.ServiceModels;
 
 namespace RetroGames.Services;
 
@@ -117,6 +118,100 @@ public class PedidoService : IPedidoService
 
         return pedido;
     }
+       public async Task<List<PedidoServiceModel>> ListarMeusAsync()
+    {
+        var idUsuario = _usuarioAtual.Id
+            ?? throw new InvalidOperationException(
+                "A consulta exige um usuário autenticado.");
+
+        var pedidos = await _repositorio.Pedido
+            .ListarPorUsuarioAsync(idUsuario);
+
+        return await MontarDetalhesAsync(pedidos);
+    }
+
+    public async Task<PedidoServiceModel> BuscarPorIdAsync(int id)
+    {
+        var idUsuario = _usuarioAtual.Id
+            ?? throw new InvalidOperationException(
+                "A consulta exige um usuário autenticado.");
+
+        var pedido = await _repositorio.Pedido.BuscarPorIdAsync(id);
+
+        if (pedido is null)
+        {
+            throw new BusinessRuleException(
+                BusinessErrors.PedidoNaoEncontrado);
+        }
+
+        if (pedido.IdUsuario != idUsuario &&
+            !_usuarioAtual.EhAdministrador)
+        {
+            throw new BusinessRuleException(
+                BusinessErrors.AcessoPedidoNegado);
+        }
+
+        var detalhes = await MontarDetalhesAsync([pedido]);
+
+        return detalhes.Single();
+    }
+
+    private async Task<List<PedidoServiceModel>> MontarDetalhesAsync(
+        List<Pedido> pedidos)
+    {
+        if (pedidos.Count == 0)
+            return [];
+
+        var idsPedidos = pedidos.Select(p => p.Id).ToList();
+
+        var itens = await _repositorio.ItemPedido
+            .ListarPorPedidosAsync(idsPedidos);
+
+        var situacoes = await _repositorio.SituacaoPedido.ListarAsync();
+
+        var idsJogos = itens
+            .Select(item => item.IdJogo)
+            .Distinct()
+            .ToList();
+
+        var nomesJogos = new Dictionary<int, string>();
+
+        if (idsJogos.Count > 0)
+        {
+            // Jogos inativos continuam aparecendo no histórico.
+            var resultado = await _repositorio.Jogo.ListarAsync(
+                null, null, idsJogos, true, 1, idsJogos.Count);
+
+            nomesJogos = resultado.Jogos
+                .ToDictionary(jogo => jogo.Id, jogo => jogo.Nome);
+        }
+
+        var descricoes = situacoes.ToDictionary(
+            situacao => situacao.Id,
+            situacao => situacao.Descricao);
+
+        var itensPorPedido = itens.ToLookup(item => item.IdPedido);
+
+        return pedidos.Select(pedido => new PedidoServiceModel
+        {
+            Id = pedido.Id,
+            DataPedido = DateTime.SpecifyKind(
+                pedido.DataPedido, DateTimeKind.Utc),
+            Situacao = descricoes[pedido.IdSituacaoPedido],
+            Total = pedido.Total,
+            Itens = itensPorPedido[pedido.Id]
+                .Select(item => new ItemPedidoServiceModel
+                {
+                    IdJogo = item.IdJogo,
+                    NomeJogo = nomesJogos.GetValueOrDefault(
+                        item.IdJogo, "Jogo indisponível"),
+                    Quantidade = item.Quantidade,
+                    PrecoUnitario = item.PrecoUnitario
+                })
+                .ToList()
+        }).ToList();
+    }
+
 
     private static BusinessRuleException EstoqueInsuficiente(Jogo jogo)
     {

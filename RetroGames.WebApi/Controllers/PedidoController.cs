@@ -36,4 +36,39 @@ public class PedidoController : ControllerBase
 
         return StatusCode(StatusCodes.Status201Created, resposta);
     }
+    [Authorize(Policy = Politicas.UsuarioAutenticado)]
+[HttpGet("meus")]
+public async Task<ActionResult<ResponseApiModel<
+    List<ListarPedidoResponseApiModel>>>> ListarMeus()
+{
+    var pedidos = await _pedidoService.ListarMeusAsync();
+
+    var resposta = new ResponseApiModel<
+        List<ListarPedidoResponseApiModel>>
+    {
+        ResponseCode = ResponseCodes.SUCESSO,
+        Data = pedidos
+            .Select(pedido => PedidoMapper.ParaResponse(pedido))
+            .ToList(),
+        ErrorMessage = null
+    };
+
+    return Ok(resposta);
+}
+[Authorize(Policy = Politicas.UsuarioAutenticado)]
+[HttpGet("{id:int}")]
+public async Task<ActionResult<ResponseApiModel<ListarPedidoResponseApiModel>>>
+    BuscarPorId(int id)
+{
+    var pedido = await _pedidoService.BuscarPorIdAsync(id);
+
+    var resposta = new ResponseApiModel<ListarPedidoResponseApiModel>
+    {
+        ResponseCode = ResponseCodes.SUCESSO,
+        Data = PedidoMapper.ParaResponse(pedido),
+        ErrorMessage = null
+    };
+
+    return Ok(resposta);
+}
 }

@@ -14,6 +14,7 @@ public class RepositorySet : IRepositorySet
     public IUsuarioRepository Usuario { get; }
     public IPedidoRepository Pedido { get; }
     public IItemPedidoRepository ItemPedido { get; }
+    public ISituacaoPedidoRepository SituacaoPedido { get; }
 
     public RepositorySet(RepositoryConfig config)
     {
@@ -25,5 +26,6 @@ public class RepositorySet : IRepositorySet
         Usuario = new UsuarioRepository(config);
         Pedido = new PedidoRepository(config);
         ItemPedido = new ItemPedidoRepository(config);
+        SituacaoPedido = new SituacaoPedidoRepository(config);
     }
 }
