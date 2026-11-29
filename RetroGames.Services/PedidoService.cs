@@ -155,7 +155,52 @@ public class PedidoService : IPedidoService
 
         return detalhes.Single();
     }
+        public async Task<List<PedidoServiceModel>> ListarTodosAsync(int? idSituacao)
+    {
+        if (idSituacao.HasValue)
+        {
+            await ConferirSituacaoAsync(idSituacao.Value);
+        }
 
+        var pedidos = await _repositorio.Pedido.ListarAsync(idSituacao);
+
+        return await MontarDetalhesAsync(pedidos);
+    }
+
+    public async Task<PedidoServiceModel> AlterarSituacaoAsync(
+        int idPedido,
+        int idSituacao)
+    {
+        var pedido = await _repositorio.Pedido.BuscarPorIdAsync(idPedido);
+
+        if (pedido is null)
+        {
+            throw new BusinessRuleException(
+                BusinessErrors.PedidoNaoEncontrado);
+        }
+
+        await ConferirSituacaoAsync(idSituacao);
+
+        await _repositorio.Pedido.AlterarSituacaoAsync(idPedido, idSituacao);
+
+        pedido.IdSituacaoPedido = idSituacao;
+
+        var detalhes = await MontarDetalhesAsync([pedido]);
+
+        return detalhes.Single();
+    }
+
+    // Confere se a situação existe (erro 112).
+    private async Task ConferirSituacaoAsync(int idSituacao)
+    {
+        var situacoes = await _repositorio.SituacaoPedido.ListarAsync();
+
+        if (!situacoes.Any(situacao => situacao.Id == idSituacao))
+        {
+            throw new BusinessRuleException(
+                BusinessErrors.SituacaoNaoEncontrada);
+        }
+    }
     private async Task<List<PedidoServiceModel>> MontarDetalhesAsync(
         List<Pedido> pedidos)
     {

@@ -38,9 +38,8 @@ public static class InjecaoDependenciaConfig
         services.AddScoped<IJogoService, JogoService>();
         services.AddScoped<IUsuarioService, UsuarioService>();
         services.AddScoped<IPedidoService, PedidoService>();
-
         services.AddScoped<IPasswordHasher<Usuario>, PasswordHasher<Usuario>>();
-
+        services.AddScoped<ISituacaoPedidoService, SituacaoPedidoService>();
         return services;
     }
 }
