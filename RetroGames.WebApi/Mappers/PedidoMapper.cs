@@ -1,5 +1,6 @@
 using RetroGames.Model.Model;
 using RetroGames.WebApi.ApiModels;
+using RetroGames.Services.ServiceModels;
 
 namespace RetroGames.WebApi.Mappers;
 
@@ -30,4 +31,24 @@ public static class PedidoMapper
             IdSituacaoPedido = pedido.IdSituacaoPedido
         };
     }
+    public static ListarPedidoResponseApiModel ParaResponse(
+    PedidoServiceModel pedido)
+{
+    return new ListarPedidoResponseApiModel
+    {
+        Id = pedido.Id,
+        DataPedido = pedido.DataPedido,
+        Situacao = pedido.Situacao,
+        Total = pedido.Total,
+        Itens = pedido.Itens.Select(item =>
+            new ListarItemPedidoResponseApiModel
+            {
+                IdJogo = item.IdJogo,
+                NomeJogo = item.NomeJogo,
+                Quantidade = item.Quantidade,
+                PrecoUnitario = item.PrecoUnitario,
+                Subtotal = item.Subtotal
+            }).ToList()
+    };
+}
 }

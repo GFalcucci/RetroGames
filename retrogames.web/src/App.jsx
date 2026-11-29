@@ -3,6 +3,7 @@ import { Routes, Route } from 'react-router-dom'
 
 import Layout from './components/Layout'
 import RotaProtegida from './components/RotaProtegida'
+import MeusPedidos from './pages/MeusPedidos'
 
 import Catalogo from './pages/Catalogo'
 import DetalheJogo from './pages/DetalheJogo'
@@ -14,6 +15,7 @@ import NaoEncontrada from './pages/NaoEncontrada'
 import Jogos from './pages/admin/Jogos'
 import Plataformas from './pages/admin/Plataformas'
 import FormularioJogo from './pages/admin/FormularioJogo'
+import DetalhePedido from './pages/DetalhePedido'
 
 function App() {
   return (
@@ -26,8 +28,11 @@ function App() {
         <Route path="jogos/:id" element={<DetalheJogo />} />
 
         {/* Rotas que exigem login (sem sessão, vão ao Login e voltam) */}
+             {/* Rotas que exigem login */}
         <Route element={<RotaProtegida />}>
           <Route path="carrinho" element={<Carrinho />} />
+          <Route path="meus-pedidos" element={<MeusPedidos />} />
+          <Route path="pedidos/:id" element={<DetalhePedido />} />
         </Route>
 
         {/* Grupo de rotas exclusivas do administrador */}

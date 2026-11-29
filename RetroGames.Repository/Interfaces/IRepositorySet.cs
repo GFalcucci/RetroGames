@@ -13,4 +13,5 @@ public interface IRepositorySet
     IUsuarioRepository Usuario { get; }
     IPedidoRepository Pedido { get; }
     IItemPedidoRepository ItemPedido { get; }
+    ISituacaoPedidoRepository SituacaoPedido { get; }
 }

@@ -27,8 +27,19 @@ export const pedidoApi = {
   async inserir(dados) {
     const resposta = await api.post('/Pedido', dados)
     return resposta.data.data
+  },
+
+  async listarMeus() {
+    const resposta = await api.get('/Pedido/meus')
+    return resposta.data.data
+  },
+
+  async buscarPorId(id) {
+    const resposta = await api.get(`/Pedido/${id}`)
+    return resposta.data.data
   }
 }
+
 
 export const plataformaApi = {
   async listar() {
