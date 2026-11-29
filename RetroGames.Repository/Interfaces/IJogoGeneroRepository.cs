@@ -15,7 +15,4 @@ public interface IJogoGeneroRepository
 
     // Remove todos os vínculos de um jogo.
     Task RemoverPorJogoAsync(int idJogo);
-
-    // Verifica se algum jogo está vinculado ao gênero informado.
-    Task<bool> ExisteComGeneroAsync(int idGenero);
 }
