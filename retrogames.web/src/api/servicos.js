@@ -36,9 +36,27 @@ export const pedidoApi = {
   async buscarPorId(id) {
     const resposta = await api.get(`/Pedido/${id}`)
     return resposta.data.data
+  },
+
+  async listarTodos(idSituacao) {
+    const resposta = await api.get('/Pedido', {
+      params: idSituacao ? { idSituacao } : {}
+    })
+    return resposta.data.data
+  },
+
+  async alterarSituacao(id, idSituacao) {
+    const resposta = await api.put(`/Pedido/${id}/situacao`, { idSituacao })
+    return resposta.data.data
   }
 }
 
+export const situacaoPedidoApi = {
+  async listar() {
+    const resposta = await api.get('/SituacaoPedido')
+    return resposta.data.data
+  }
+}
 
 export const plataformaApi = {
   async listar() {

@@ -1,4 +1,3 @@
-
 import { Routes, Route } from 'react-router-dom'
 
 import Layout from './components/Layout'
@@ -14,9 +13,10 @@ import NaoEncontrada from './pages/NaoEncontrada'
 
 import Jogos from './pages/admin/Jogos'
 import Plataformas from './pages/admin/Plataformas'
+import Generos from './pages/admin/Generos'
+import Pedidos from './pages/admin/Pedidos'
 import FormularioJogo from './pages/admin/FormularioJogo'
 import DetalhePedido from './pages/DetalhePedido'
-import Generos from './pages/admin/Generos'
 
 function App() {
   return (
@@ -29,7 +29,6 @@ function App() {
         <Route path="jogos/:id" element={<DetalheJogo />} />
 
         {/* Rotas que exigem login (sem sessão, vão ao Login e voltam) */}
-             {/* Rotas que exigem login */}
         <Route element={<RotaProtegida />}>
           <Route path="carrinho" element={<Carrinho />} />
           <Route path="meus-pedidos" element={<MeusPedidos />} />
@@ -44,6 +43,7 @@ function App() {
             <Route path="jogos/:id/editar" element={<FormularioJogo />} />
             <Route path="plataformas" element={<Plataformas />} />
             <Route path="generos" element={<Generos />} />
+            <Route path="pedidos" element={<Pedidos />} />
           </Route>
         </Route>
 
