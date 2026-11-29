@@ -10,4 +10,10 @@ public interface IPedidoService
     Task<List<PedidoServiceModel>> ListarMeusAsync();
 
     Task<PedidoServiceModel> BuscarPorIdAsync(int id);
+
+    // Administração: lista todos os pedidos, com filtro opcional por situação.
+    Task<List<PedidoServiceModel>> ListarTodosAsync(int? idSituacao);
+
+    // Administração: altera a situação de um pedido.
+    Task<PedidoServiceModel> AlterarSituacaoAsync(int idPedido, int idSituacao);
 }
