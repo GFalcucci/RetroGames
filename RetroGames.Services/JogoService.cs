@@ -178,6 +178,18 @@ public class JogoService : IJogoService
         await _repositorio.Jogo.DesativarAsync(id);
     }
 
+    public async Task AtivarAsync(int id)
+    {
+        var jogo = await _repositorio.Jogo.BuscarPorIdAsync(id);
+
+        if (jogo == null)
+        {
+            throw new BusinessRuleException(BusinessErrors.JogoNaoEncontrado);
+        }
+
+        await _repositorio.Jogo.AtivarAsync(id);
+    }
+
     private async Task ValidarReferenciasAsync(
         Jogo jogo,
         List<int> idsGeneros)

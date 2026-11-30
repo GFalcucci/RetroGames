@@ -259,7 +259,24 @@ public class JogoRepository : RepositoryBase, IJogoRepository
         await comando.ExecuteNonQueryAsync();
     }
 
-    // 6. Baixa o estoque de forma atômica: o UPDATE só altera a linha
+    // 6. Reativa um jogo desativado.
+    public async Task AtivarAsync(int id)
+    {
+        const string sql = """
+            UPDATE tb_jogo
+            SET st_ativo = 1
+            WHERE co_seq_jogo = @id;
+            """;
+
+        await using var conexao = await AbrirConexaoAsync();
+        await using var comando = CriarComando(conexao, sql);
+
+        AdicionarParametro(comando, "@id", id);
+
+        await comando.ExecuteNonQueryAsync();
+    }
+
+    // 7. Baixa o estoque de forma atômica: o UPDATE só altera a linha
     // se ainda houver quantidade suficiente (evita vender além do estoque
     // quando duas compras acontecem ao mesmo tempo).
     public async Task<bool> BaixarEstoqueAsync(int id, int quantidade)

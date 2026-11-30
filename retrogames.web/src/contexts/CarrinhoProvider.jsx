@@ -53,9 +53,18 @@ function CarrinhoProvider({ children }) {
         item.idJogo === idJogo
           ? {
               ...item,
-              quantidade: limitarQuantidade(quantidade, item.estoque)
+              quantidade: limitarQuantidade(quantidade)
             }
           : item
+      )
+    )
+  }, [])
+
+  // Atualiza preço e estoque de um item com o que a API devolveu agora.
+  const atualizarDados = useCallback((idJogo, dados) => {
+    setItens(atuais =>
+      atuais.map(item =>
+        item.idJogo === idJogo ? { ...item, ...dados } : item
       )
     )
   }, [])
@@ -87,6 +96,7 @@ function CarrinhoProvider({ children }) {
     total,
     adicionar,
     alterarQuantidade,
+    atualizarDados,
     remover,
     limpar
   }

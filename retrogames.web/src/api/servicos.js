@@ -145,5 +145,10 @@ export const jogoApi = {
   async excluir(id) {
     const resposta = await api.delete(`/Jogo/${id}`)
     return resposta.data.data
+  },
+
+  async ativar(id) {
+    const resposta = await api.put(`/Jogo/${id}/ativar`)
+    return resposta.data.data
   }
 }

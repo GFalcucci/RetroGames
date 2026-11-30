@@ -21,4 +21,6 @@ public interface IJogoService
     Task AlterarAsync(Jogo jogo, List<int> idsGeneros);
 
     Task DesativarAsync(int id);
+
+    Task AtivarAsync(int id);
 }
