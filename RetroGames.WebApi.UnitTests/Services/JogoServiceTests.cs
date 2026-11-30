@@ -371,6 +371,47 @@ public class JogoServiceTests
             Times.Never);
     }
 
+    [Fact]
+    public async Task AtivarAsync_JogoInexistente_LancaExcecaoENaoAtiva()
+    {
+        // Arrange
+        _jogoRepositorioMock
+            .Setup(r => r.BuscarPorIdAsync(999))
+            .ReturnsAsync((Jogo?)null);
+
+        // Act
+        var excecao = await Assert.ThrowsAsync<BusinessRuleException>(
+            () => _servico.AtivarAsync(999));
+
+        // Assert
+        Assert.Equal(BusinessErrors.JogoNaoEncontrado, excecao.Erro);
+
+        _jogoRepositorioMock.Verify(
+            r => r.AtivarAsync(It.IsAny<int>()),
+            Times.Never);
+    }
+
+    [Fact]
+    public async Task AtivarAsync_JogoInativo_ReativaOJogo()
+    {
+        // Arrange
+        var jogo = CriarJogoValido();
+        jogo.Id = 7;
+        jogo.Ativo = false;
+
+        _jogoRepositorioMock
+            .Setup(r => r.BuscarPorIdAsync(7))
+            .ReturnsAsync(jogo);
+
+        // Act
+        await _servico.AtivarAsync(7);
+
+        // Assert
+        _jogoRepositorioMock.Verify(
+            r => r.AtivarAsync(7),
+            Times.Once);
+    }
+
     private static Jogo CriarJogoValido()
     {
         return new Jogo

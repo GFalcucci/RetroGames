@@ -70,6 +70,23 @@ function Jogos() {
     }
   }
 
+  async function ativarJogo(jogo) {
+    const confirmar = window.confirm(
+      `Deseja ativar novamente o jogo "${jogo.nome}"?`
+    )
+
+    if (!confirmar) return
+
+    setErroAcao(null)
+
+    try {
+      await jogoApi.ativar(jogo.id)
+      setAtualizacao((anterior) => anterior + 1)
+    } catch (erro) {
+      setErroAcao(obterMensagemErro(erro))
+    }
+  }
+
   return (
     <div>
       <div className="d-flex justify-content-between align-items-center mb-4">
@@ -167,13 +184,21 @@ function Jogos() {
                           Editar
                         </Link>
 
-                        {jogo.ativo && (
+                        {jogo.ativo ? (
                           <button
                             type="button"
                             className="btn btn-outline-danger btn-sm"
                             onClick={() => desativarJogo(jogo)}
                           >
                             Desativar
+                          </button>
+                        ) : (
+                          <button
+                            type="button"
+                            className="btn btn-outline-success btn-sm"
+                            onClick={() => ativarJogo(jogo)}
+                          >
+                            Ativar
                           </button>
                         )}
                       </div>

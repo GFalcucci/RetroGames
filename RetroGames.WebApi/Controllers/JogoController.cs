@@ -126,6 +126,22 @@ public class JogoController : ControllerBase
     }
 
     [Authorize(Policy = Politicas.Administrador)]
+    [HttpPut("{id:int}/ativar")]
+    public async Task<ActionResult<ResponseApiModel<object?>>> Ativar(int id)
+    {
+        await _jogoService.AtivarAsync(id);
+
+        var resposta = new ResponseApiModel<object?>
+        {
+            ResponseCode = ResponseCodes.SUCESSO,
+            Data = null,
+            ErrorMessage = null
+        };
+
+        return Ok(resposta);
+    }
+
+    [Authorize(Policy = Politicas.Administrador)]
     [HttpDelete("{id:int}")]
     public async Task<ActionResult<ResponseApiModel<object?>>> Desativar(int id)
     {
